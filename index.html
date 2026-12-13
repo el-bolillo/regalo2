@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Para ti — Lirio Rosa 3D</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="stage" class="stage" aria-label="Experiencia musical y visual del lirio rosa">
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+    <section id="lyrics-layer" class="lyrics-layer" aria-live="polite" aria-atomic="true">
+      <p id="lyric-text" class="lyric-text"></p>
+    </section>
+
+    <canvas id="lily-canvas" aria-label="Animación 3D de un lirio rosa abriéndose lentamente"></canvas>
+
+    <div id="start-overlay" class="start-overlay">
+      <button id="start-btn" class="start-btn" type="button">
+        <span class="start-btn-glow" aria-hidden="true"></span>
+        <span class="start-btn-label">Toca para comenzar</span>
+      </button>
+    </div>
+
+    <nav id="controls-bar" class="controls-bar is-hidden" aria-label="Controles de reproducción">
+      <button id="pause-btn" class="ctrl-btn" type="button" aria-label="Pausar">
+        <span class="ctrl-icon" aria-hidden="true">❚❚</span>
+        <span class="ctrl-text">Pausa</span>
+      </button>
+
+      <button id="restart-btn" class="ctrl-btn" type="button" aria-label="Reiniciar">
+        <span class="ctrl-icon" aria-hidden="true">↺</span>
+        <span class="ctrl-text">Reiniciar</span>
+      </button>
+
+      <span id="time-display" class="time-display" aria-label="Tiempo transcurrido">0:00</span>
+
+      <button id="marker-toggle-btn" class="ctrl-btn ctrl-btn-subtle" type="button" aria-pressed="false">
+        <span class="ctrl-icon" aria-hidden="true">⏱</span>
+        <span class="ctrl-text">Marcar tiempos</span>
+      </button>
+
+      <label id="audio-fallback-label" class="ctrl-btn ctrl-btn-subtle is-hidden" for="audio-file-input">
+        <span class="ctrl-text">Elegir MP3</span>
+        <input id="audio-file-input" type="file" accept="audio/*">
+      </label>
+    </nav>
+
+    <aside id="marker-panel" class="marker-panel is-hidden" aria-label="Modo para marcar tiempos de la letra">
+      <div class="marker-header">
+        <span class="marker-badge">Modo marcar tiempos</span>
+        <button id="marker-close-btn" class="marker-close" type="button" aria-label="Cerrar modo marcar tiempos">✕</button>
+      </div>
+
+      <p class="marker-hint">
+        Presiona <kbd>Espacio</kbd> o toca la pantalla al inicio de cada verso.
+      </p>
+
+      <div class="marker-target-box">
+        <span class="marker-label">Siguiente verso:</span>
+        <p id="marker-next-verse" class="marker-next-verse">—</p>
+      </div>
+
+      <div class="marker-stats">
+        <span id="marker-progress">0 / 0 versos</span>
+        <span id="marker-last-time">Último: —</span>
+      </div>
+
+      <div class="marker-actions">
+        <button id="marker-tap-btn" class="marker-btn marker-btn-primary" type="button">Marcar ahora</button>
+        <button id="marker-undo-btn" class="marker-btn" type="button">Deshacer</button>
+        <button id="marker-reset-btn" class="marker-btn" type="button">Limpiar</button>
+        <button id="marker-copy-btn" class="marker-btn marker-btn-accent" type="button">Copiar tiempos</button>
+      </div>
+
+      <textarea id="marker-output" class="marker-output is-hidden" readonly aria-label="Código generado para letra.js"></textarea>
+    </aside>
+  </main>
+
+  <audio id="audio-player" preload="auto" playsinline webkit-playsinline>
+    <source src="cancion.mp3" type="audio/mpeg">
+    <source src="Zo%C3%A9%20-%20Labios%20Rotos%20(MTV%20Unplugged).mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="letra.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
